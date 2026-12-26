@@ -1,0 +1,94 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales & Revenue Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>Sales & Revenue Dashboard</h1>
+        <p>Business Performance Overview</p>
+        <p class="date" id="currentDate"></p>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="stats">
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <h2>{{ total_sales }}</h2>
+            <p>Units Sold</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <h2>₹{{ "{:,.0f}".format(total_revenue) }}</h2>
+            <p>Revenue Generated</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h2>{{ total_orders }}</h2>
+            <p>Orders Received</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Order Value</h3>
+            <h2>₹{{ "{:,.0f}".format(average_order) }}</h2>
+            <p>Per Order</p>
+        </div>
+
+    </section>
+
+    <!-- CHART SECTION -->
+    <section class="charts">
+
+        <!-- MONTHLY REVENUE -->
+        <div class="chart-box">
+            <h2>Monthly Revenue Trend</h2>
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+        <!-- CATEGORY REVENUE -->
+        <div class="chart-box">
+            <h2>Category-wise Revenue</h2>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <!-- TOP PRODUCTS -->
+        <div class="chart-box full-width">
+            <h2>Top Performing Products</h2>
+            <canvas id="productChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Sales & Revenue Analytics Dashboard</p>
+    </footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+```
